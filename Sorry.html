@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Will you forgive me?</title>
+<meta name="claude:search" content="A playful apology page asking 'Will you forgive me?' with a crying cat illustration, hearts and confetti. The No button dodges the cursor or finger so it can't be clicked, and Yes triggers a celebration. Similar to the viral 'can't press No' valentine and apology trend pages.">
+<style>
+:root{
+  --bg1:#ffc2cf;--bg2:#ff9fb5;--card:#fff3f7;--rim:#ffb3c4;
+  --title:#ff5fa8;--btn:#ffb0c0;--btn-edge:#ff5fa8;--btn-text:#c4223f;--shadow:rgba(255,95,150,.35);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){--bg1:#5a2437;--bg2:#3d1526;--card:#2e1620;--rim:#7a3550;--title:#ff7fb8;--btn:#6d2a43;--btn-edge:#ff7fb8;--btn-text:#ffd3df;--shadow:rgba(255,95,150,.3)}
+}
+:root[data-theme="dark"]{--bg1:#5a2437;--bg2:#3d1526;--card:#2e1620;--rim:#7a3550;--title:#ff7fb8;--btn:#6d2a43;--btn-edge:#ff7fb8;--btn-text:#ffd3df;--shadow:rgba(255,95,150,.3)}
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html,body{height:100%;margin:0}
+body{background:radial-gradient(circle at 50% 30%,var(--bg1),var(--bg2));font-family:"Courier New",Courier,monospace;display:flex;align-items:center;justify-content:center;overflow:hidden;background-color:var(--bg2)}
+.card{position:relative;z-index:2;width:min(420px,88vw);background:var(--card);border:6px solid var(--rim);border-radius:28px;padding:28px 22px 30px;text-align:center;box-shadow:0 0 60px var(--shadow)}
+.cat{width:190px;height:190px;border-radius:22px;margin:0 auto;display:block;box-shadow:0 10px 24px var(--shadow)}
+h1{color:var(--title);font-size:clamp(26px,7vw,36px);font-weight:400;margin:22px 0 26px;line-height:1.2}
+.row{display:flex;justify-content:center;gap:28px;min-height:64px}
+button{font-family:inherit;font-weight:700;font-size:16px;color:var(--btn-text);background:var(--btn);border:2px solid var(--btn-edge);border-radius:14px;padding:16px 26px;cursor:pointer;box-shadow:0 6px 16px var(--shadow);touch-action:manipulation}
+button:focus-visible{outline:3px solid var(--title);outline-offset:3px}
+#yes{transition:transform .15s}
+#yes:hover{transform:scale(1.06)}
+#no{transition:left .18s ease-out,top .18s ease-out}
+#no.fly{position:fixed;z-index:5}
+.restart{position:fixed;top:calc(14px + env(safe-area-inset-top,0px));right:14px;z-index:6;width:46px;height:46px;padding:0;display:flex;align-items:center;justify-content:center;border-radius:50%}
+.restart svg{width:22px;height:22px;transition:transform .4s}
+.restart:hover svg{transform:rotate(-180deg)}
+.fall{position:fixed;top:-20px;z-index:1;pointer-events:none;animation:fall linear forwards}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+.msg{display:none}
+.won .ask{display:none}
+.won .msg{display:block}
+.msg p{color:var(--btn-text);margin:0 0 6px;font-size:16px}
+@media (prefers-reduced-motion:reduce){.fall{animation-duration:0s!important;opacity:0}#no{transition:none}}
+</style>
+</head>
+<body>
+<button class="restart" id="restart" type="button" aria-label="Restart" title="Restart">
+  <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12a9 9 0 1 0 3-6.7"/><path d="M3 4v5h5"/></svg>
+</button>
+<main class="card" id="card">
+  <svg class="cat" viewBox="0 0 200 200" role="img" aria-label="A sad crying cat">
+    <rect width="200" height="200" fill="#e9d3b4"/>
+    <rect y="140" width="200" height="60" fill="#d9b98c"/>
+    <path d="M45 78 L52 22 L92 52 Z" fill="#7d7468"/><path d="M155 78 L148 22 L108 52 Z" fill="#7d7468"/>
+    <path d="M56 40 L60 58 L76 52 Z" fill="#e8a9b3"/><path d="M144 40 L140 58 L124 52 Z" fill="#e8a9b3"/>
+    <ellipse cx="100" cy="100" rx="62" ry="54" fill="#8a8072"/>
+    <ellipse cx="100" cy="122" rx="38" ry="32" fill="#f4ecdc"/>
+    <path d="M100 58 L100 80 M84 62 L88 80 M116 62 L112 80" stroke="#5e564b" stroke-width="5" stroke-linecap="round"/>
+    <ellipse cx="76" cy="98" rx="13" ry="15" fill="#1d1a24"/><ellipse cx="124" cy="98" rx="13" ry="15" fill="#1d1a24"/>
+    <circle cx="72" cy="92" r="5" fill="#fff"/><circle cx="120" cy="92" r="5" fill="#fff"/>
+    <circle cx="80" cy="104" r="3" fill="#fff" opacity=".8"/><circle cx="128" cy="104" r="3" fill="#fff" opacity=".8"/>
+    <path d="M62 80 Q72 70 88 76" stroke="#5e564b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M138 80 Q128 70 112 76" stroke="#5e564b" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <path d="M70 112 Q66 128 72 140" stroke="#8fd0ff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M130 112 Q134 128 128 140" stroke="#8fd0ff" stroke-width="6" fill="none" stroke-linecap="round" opacity=".85"/>
+    <path d="M94 114 L106 114 L100 122 Z" fill="#e58a9a"/>
+    <path d="M100 122 Q100 130 92 132 M100 122 Q100 130 108 132" stroke="#5e564b" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="78" cy="176" rx="20" ry="11" fill="#f4ecdc"/><ellipse cx="122" cy="176" rx="20" ry="11" fill="#f4ecdc"/>
+  </svg>
+
+  <div class="ask">
+    <h1>Will you forgive me?</h1>
+    <div class="row" id="row">
+      <button id="no" type="button">No</button>
+      <button id="yes" type="button">Yes</button>
+    </div>
+  </div>
+
+  <div class="msg" aria-live="polite">
+    <h1>Yay! Thank you 💖</h1>
+    <p>I promise I'll do better.</p>
+  </div>
+</main>
+
+<script>
+(function(){
+  var no=document.getElementById('no'),yes=document.getElementById('yes'),body=document.body;
+  var taunts=['No','Are you sure?','Think again…','Please?','Nope, not here','Too slow!','Try again','Pretty please?','Missed me!'];
+  var n=0;
+
+  function dodge(){
+    var w=window.innerWidth,h=window.innerHeight,bw=no.offsetWidth,bh=no.offsetHeight;
+    if(!no.classList.contains('fly')){
+      var r=no.getBoundingClientRect();
+      no.classList.add('fly');
+      no.style.left=r.left+'px';no.style.top=r.top+'px';
+      void no.offsetWidth;
+    }
+    var yr=yes.getBoundingClientRect(),cr=document.getElementById('card').getBoundingClientRect();
+    var x,y,tries=0;
+    do{
+      x=12+Math.random()*(w-bw-24);
+      y=12+Math.random()*(h-bh-24);
+      tries++;
+    }while(tries<30&&(
+      (x<yr.right+20&&x+bw>yr.left-20&&y<yr.bottom+20&&y+bh>yr.top-20)||
+      (x<cr.right&&x+bw>cr.left&&y<cr.bottom&&y+bh>cr.top&&tries<20)
+    ));
+    no.style.left=x+'px';no.style.top=y+'px';
+    n++;no.textContent=taunts[n%taunts.length];
+  }
+
+  no.addEventListener('mouseenter',dodge);
+  no.addEventListener('pointerdown',function(e){e.preventDefault();dodge();});
+  no.addEventListener('touchstart',function(e){e.preventDefault();dodge();},{passive:false});
+  no.addEventListener('click',function(e){e.preventDefault();dodge();});
+  document.addEventListener('mousemove',function(e){
+    if(!no.classList.contains('fly'))return;
+    var r=no.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2;
+    if(Math.hypot(e.clientX-cx,e.clientY-cy)<70)dodge();
+  });
+
+  var bits=['💗','💖','🌸','✨','💕'];
+  function rain(count){
+    for(var i=0;i<count;i++){
+      var s=document.createElement('span');
+      s.className='fall';
+      s.textContent=bits[Math.floor(Math.random()*bits.length)];
+      s.style.left=Math.random()*100+'vw';
+      s.style.fontSize=(14+Math.random()*20)+'px';
+      s.style.animationDuration=(2.5+Math.random()*3)+'s';
+      s.style.animationDelay=(Math.random()*1.2)+'s';
+      document.body.appendChild(s);
+      setTimeout(function(el){el.remove()},8000,s);
+    }
+  }
+  rain(18);
+  yes.addEventListener('click',function(){
+    body.classList.add('won');
+    no.style.display='none';
+    rain(70);
+  });
+  document.getElementById('restart').addEventListener('click',function(){
+    body.classList.remove('won');
+    no.style.display='';
+    no.classList.remove('fly');
+    no.style.left='';no.style.top='';
+    no.textContent='No';n=0;
+    rain(18);
+  });
+})();
+</script>
+</body>
+</html>
